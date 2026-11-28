@@ -1,0 +1,7 @@
+.env
+.htpasswd
+venv
+.venv
+__pycache__
+data/*.db
+.git
