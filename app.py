@@ -53,7 +53,8 @@ if st.button("Ask", key="ask_button"):
         sql = re.sub(r"\n```$", "", sql)
 
         # 2.5)  ORDER BY clauses fix issue- when they come in the middle before unioun sql error
-        order_patterns = re.compile(r"(?i)ORDER BY\s+[^;]+", flags=re.MULTILINE)
+        # Stop each match at the next UNION, semicolon or line end so every misplaced ORDER BY is found
+        order_patterns = re.compile(r"(?i)ORDER BY\s+.+?(?=\s+UNION\b|;|$)", flags=re.MULTILINE)
         all_orders = order_patterns.findall(sql)
         if all_orders:
             last_order = all_orders[-1].strip()
